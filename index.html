@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posto de Saúde - Agendamento</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        /* Animações simples para transição de páginas */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800 flex flex-col">
+
+    <!-- Cabeçalho -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="navigateTo('page-home')">
+                    <div class="bg-blue-600 p-2 rounded-lg mr-3">
+                        <i class="ph ph-shield-plus text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-slate-900 leading-tight">Posto de Saúde</h1>
+                        <p class="text-sm text-blue-600 font-medium">Central Municipal</p>
+                    </div>
+                </div>
+
+                <!-- Navegação Desktop (Início removido) -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <button onclick="navigateTo('page-home')" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Especialidades</button>
+                    <button onclick="navigateTo('page-agendar')" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium transition-colors shadow-sm flex items-center">
+                        <i class="ph ph-calendar text-lg mr-2"></i>
+                        Agendar Consulta
+                    </button>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-slate-900 focus:outline-none">
+                        <i class="ph ph-list text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 shadow-lg">
+            <button onclick="navigateTo('page-home')" class="block w-full text-left px-3 py-3 text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-md">Especialidades</button>
+            <button onclick="navigateTo('page-agendar')" class="block w-full text-center mt-4 bg-blue-600 text-white px-3 py-3 rounded-md text-base font-medium hover:bg-blue-700">
+                Agendar Consulta
+            </button>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow">
+        
+        <!-- === PÁGINA INICIAL === -->
+        <div id="page-home" class="fade-in block">
+            <!-- Hero Section -->
+            <section class="bg-gradient-to-br from-blue-50 to-white py-16 sm:py-24 border-b border-slate-200">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 md:pr-12 text-center md:text-left">
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+                            Saúde pública de qualidade, <span class="text-blue-600">perto de você.</span>
+                        </h2>
+                        <p class="text-lg text-slate-600 mb-8 max-w-lg mx-auto md:mx-0">
+                            Agende sua consulta de forma rápida e prática pelo nosso portal. Evite filas e garanta seu atendimento no horário marcado.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                            <button onclick="navigateTo('page-agendar')" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-lg font-semibold text-lg transition-colors shadow-md flex items-center justify-center">
+                                <i class="ph ph-calendar text-xl mr-2"></i>
+                                Fazer Agendamento
+                            </button>
+                            <button class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 px-8 py-3.5 rounded-lg font-semibold text-lg transition-colors flex items-center justify-center">
+                                <i class="ph ph-phone text-xl mr-2"></i>
+                                Contato
+                            </button>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 mt-12 md:mt-0 relative hidden sm:block">
+                        <div class="absolute inset-0 bg-blue-100 rounded-full blur-3xl opacity-50"></div>
+                        <img 
+                            src="https://cdn.dev.portal.estacio.br/tmp5ufswiv3_4ffd7b6fa5.jpeg" 
+                            class="relative rounded-2xl shadow-2xl object-cover h-[400px] w-full border-4 border-white"
+                        />
+                    </div>
+                </div>
+            </section>
+
+            <!-- Especialidades -->
+            <section class="py-16 sm:py-24 bg-white">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h3 class="text-sm font-bold tracking-wider text-blue-600 uppercase">Nossos Serviços</h3>
+                        <h2 class="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">Especialidades Médicas</h2>
+                        <p class="mt-4 max-w-2xl text-lg text-slate-500 mx-auto">
+                            Contamos com uma equipe de profissionais qualificados prontos para atender você e sua família.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Clínica Geral -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:border-blue-200 hover:shadow-lg transition-all duration-300 group">
+                            <div class="bg-white w-16 h-16 rounded-xl flex items-center justify-center shadow-sm mb-6 group-hover:scale-110 transition-transform">
+                                <i class="ph ph-stethoscope text-4xl text-blue-600"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 mb-3">Clínica Geral</h4>
+                            <p class="text-slate-600 mb-6">Atendimento médico preventivo e diagnóstico de rotina.</p>
+                            <button onclick="selecionarEspecialidade('Clínica Geral')" class="text-blue-600 font-semibold hover:text-blue-800 flex items-center">
+                                Agendar nesta área
+                                <i class="ph ph-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Pediatria -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:border-blue-200 hover:shadow-lg transition-all duration-300 group">
+                            <div class="bg-white w-16 h-16 rounded-xl flex items-center justify-center shadow-sm mb-6 group-hover:scale-110 transition-transform">
+                                <i class="ph ph-baby text-4xl text-blue-600"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 mb-3">Pediatria</h4>
+                            <p class="text-slate-600 mb-6">Cuidado especializado para bebês, crianças e adolescentes.</p>
+                            <button onclick="selecionarEspecialidade('Pediatria')" class="text-blue-600 font-semibold hover:text-blue-800 flex items-center">
+                                Agendar nesta área
+                                <i class="ph ph-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Ginecologia -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:border-blue-200 hover:shadow-lg transition-all duration-300 group">
+                            <div class="bg-white w-16 h-16 rounded-xl flex items-center justify-center shadow-sm mb-6 group-hover:scale-110 transition-transform">
+                                <i class="ph ph-heartbeat text-4xl text-blue-600"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 mb-3">Ginecologia</h4>
+                            <p class="text-slate-600 mb-6">Atenção integral à saúde da mulher e exames preventivos.</p>
+                            <button onclick="selecionarEspecialidade('Ginecologia')" class="text-blue-600 font-semibold hover:text-blue-800 flex items-center">
+                                Agendar nesta área
+                                <i class="ph ph-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- === PÁGINA DE AGENDAMENTO === -->
+        <div id="page-agendar" class="hidden max-w-3xl mx-auto px-4 py-12 sm:py-16 fade-in">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-blue-600 px-6 py-8 sm:p-10 text-white text-center">
+                    <h2 class="text-3xl font-bold mb-2">Novo Agendamento</h2>
+                    <p class="text-blue-100">Preencha os dados abaixo para marcar sua consulta no posto de saúde.</p>
+                </div>
+                
+                <div class="p-6 sm:p-10">
+                    <form id="form-agendamento" class="space-y-6">
+                        <!-- Dados do Paciente -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-slate-900 border-b border-slate-200 pb-2 mb-4 flex items-center">
+                                <i class="ph ph-user text-xl mr-2 text-blue-600"></i>
+                                Dados do Paciente
+                            </h3>
+                            
+                            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                                <div class="sm:col-span-2">
+                                    <label for="nome" class="block text-sm font-medium text-slate-700">Nome Completo</label>
+                                    <input type="text" id="nome" required class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-3 border" placeholder="João da Silva">
+                                </div>
+
+                                <div class="sm:col-span-2">
+                                    <label for="cartaoSus" class="block text-sm font-medium text-slate-700">Número do Cartão SUS ou CPF</label>
+                                    <input type="text" id="cartaoSus" required class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-3 border" placeholder="000 0000 0000 0000">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dados da Consulta -->
+                        <div class="pt-4">
+                            <h3 class="text-lg font-semibold text-slate-900 border-b border-slate-200 pb-2 mb-4 flex items-center">
+                                <i class="ph ph-stethoscope text-xl mr-2 text-blue-600"></i>
+                                Detalhes da Consulta
+                            </h3>
+                            
+                            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                                <div class="sm:col-span-2">
+                                    <label for="especialidade" class="block text-sm font-medium text-slate-700">Especialidade</label>
+                                    <select id="especialidade" required class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-3 border bg-white">
+                                        <option value="" disabled selected>Selecione uma especialidade...</option>
+                                        <option value="Clínica Geral">Clínica Geral</option>
+                                        <option value="Pediatria">Pediatria</option>
+                                        <option value="Ginecologia">Ginecologia</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="data" class="block text-sm font-medium text-slate-700">Data Desejada</label>
+                                    <div class="mt-1 relative rounded-md shadow-sm">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <i class="ph ph-calendar text-lg text-slate-400"></i>
+                                        </div>
+                                        <input type="date" id="data" required class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 sm:text-sm border-slate-300 rounded-md p-3 border">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="horario" class="block text-sm font-medium text-slate-700">Horário</label>
+                                    <div class="mt-1 relative rounded-md shadow-sm">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <i class="ph ph-clock text-lg text-slate-400"></i>
+                                        </div>
+                                        <select id="horario" required class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 sm:text-sm border-slate-300 rounded-md p-3 border bg-white">
+                                            <option value="" disabled selected>Selecione...</option>
+                                            <option value="08:00">08:00</option>
+                                            <option value="08:30">08:30</option>
+                                            <option value="09:00">09:00</option>
+                                            <option value="09:30">09:30</option>
+                                            <option value="10:00">10:00</option>
+                                            <option value="10:30">10:30</option>
+                                            <option value="13:00">13:00</option>
+                                            <option value="13:30">13:30</option>
+                                            <option value="14:00">14:00</option>
+                                            <option value="14:30">14:30</option>
+                                            <option value="15:00">15:00</option>
+                                            <option value="15:30">15:30</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6">
+                            <button type="submit" class="w-full flex justify-center items-center py-4 px-4 border border-transparent rounded-lg shadow-sm text-lg font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                                Confirmar Agendamento
+                            </button>
+                            <button type="button" onclick="navigateTo('page-home')" class="mt-4 w-full flex justify-center py-3 px-4 text-slate-600 font-medium hover:text-slate-900 transition-colors">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- === PÁGINA DE SUCESSO === -->
+        <div id="page-sucesso" class="hidden max-w-2xl mx-auto px-4 py-16 sm:py-24 text-center fade-in">
+            <div class="bg-white rounded-2xl shadow-lg p-8 sm:p-12 border border-slate-100">
+                <div class="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-green-100 mb-6">
+                    <i class="ph ph-check-circle text-5xl text-green-600"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Agendamento Confirmado!</h2>
+                <p class="text-lg text-slate-600 mb-8">
+                    Olá, <strong id="sucesso-nome" class="text-slate-800">Paciente</strong>. Sua consulta foi agendada com sucesso. Anote os dados do seu atendimento:
+                </p>
+                
+                <div class="bg-slate-50 rounded-xl p-6 text-left mb-8 border border-slate-200">
+                    <ul class="space-y-4">
+                        <li class="flex items-center text-slate-700">
+                            <i class="ph ph-stethoscope text-xl text-blue-600 mr-3"></i>
+                            <span class="font-medium mr-2">Especialidade:</span> 
+                            <span id="sucesso-especialidade"></span>
+                        </li>
+                        <li class="flex items-center text-slate-700">
+                            <i class="ph ph-calendar text-xl text-blue-600 mr-3"></i>
+                            <span class="font-medium mr-2">Data:</span> 
+                            <span id="sucesso-data"></span>
+                        </li>
+                        <li class="flex items-center text-slate-700">
+                            <i class="ph ph-clock text-xl text-blue-600 mr-3"></i>
+                            <span class="font-medium mr-2">Horário:</span> 
+                            <span id="sucesso-horario"></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-4 mb-8 text-left text-sm text-amber-800">
+                    <p><strong>Atenção:</strong> Chegue com 15 minutos de antecedência e não esqueça de trazer seu documento original com foto e o Cartão SUS.</p>
+                </div>
+
+                <button onclick="voltarParaInicio()" class="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700">
+                    Voltar à Página Inicial
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t-4 border-blue-600 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="ph ph-shield-plus text-2xl text-blue-500 mr-2"></i>
+                        <span class="text-white text-lg font-bold">Posto de Saúde Central</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-xs">
+                        Garantindo acesso à saúde de qualidade, atendimento humanizado e prevenção para toda a comunidade.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white text-lg font-bold mb-4">Contatos</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i class="ph ph-map-pin text-xl text-blue-500 mr-2 shrink-0"></i>
+                            <span>Av. da Saúde, 1000 - Centro<br/>CEP: 00000-000</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="ph ph-phone text-xl text-blue-500 mr-2 shrink-0"></i>
+                            <span>(00) 3000-0000</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white text-lg font-bold mb-4">Horário de Funcionamento</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between border-b border-slate-700 pb-1">
+                            <span>Segunda a Sexta</span>
+                            <span class="font-medium text-white">07:00 - 18:00</span>
+                        </li>
+                        <li class="flex justify-between border-b border-slate-700 pb-1 pt-1">
+                            <span>Sábado</span>
+                            <span class="font-medium text-white">08:00 - 12:00</span>
+                        </li>
+                        <li class="flex justify-between pt-1 text-red-400">
+                            <span>Domingo</span>
+                            <span class="font-medium">Fechado</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-8 pt-8 text-sm text-center text-slate-500">
+                <p>&copy; 2026 Sistema Municipal de Saúde. Todos os direitos reservados.</p>
+                <p class="mt-2 text-xs">Desenvolvido para uso do Sistema Único de Saúde (SUS).</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        // Função para alternar as páginas
+        function navigateTo(pageId) {
+            // Ocultar todas as páginas
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-agendar').classList.add('hidden');
+            document.getElementById('page-sucesso').classList.add('hidden');
+            
+            // Mostrar a página solicitada
+            document.getElementById(pageId).classList.remove('hidden');
+            
+            // Fechar menu mobile caso esteja aberto
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.getElementById('menu-icon').classList.replace('ph-x', 'ph-list');
+            
+            // Voltar ao topo da tela
+            window.scrollTo(0, 0);
+        }
+
+        // Função ao clicar em agendar especialidade na página inicial
+        function selecionarEspecialidade(nomeEspecialidade) {
+            document.getElementById('especialidade').value = nomeEspecialidade;
+            navigateTo('page-agendar');
+        }
+
+        // Manipulação do botão de menu mobile
+        const btnMenu = document.getElementById('mobile-menu-btn');
+        const menuMobile = document.getElementById('mobile-menu');
+        const iconMenu = document.getElementById('menu-icon');
+
+        btnMenu.addEventListener('click', () => {
+            menuMobile.classList.toggle('hidden');
+            if (menuMobile.classList.contains('hidden')) {
+                iconMenu.classList.replace('ph-x', 'ph-list');
+            } else {
+                iconMenu.classList.replace('ph-list', 'ph-x');
+            }
+        });
+
+        // Manipulação do Formulário
+        document.getElementById('form-agendamento').addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita recarregar a página
+
+            // Capturar os valores do form
+            const nome = document.getElementById('nome').value;
+            const especialidade = document.getElementById('especialidade').value;
+            const dataOrig = document.getElementById('data').value;
+            const horario = document.getElementById('horario').value;
+
+            // Formatar data de AAAA-MM-DD para DD/MM/AAAA
+            const [ano, mes, dia] = dataOrig.split('-');
+            const dataFormatada = `${dia}/${mes}/${ano}`;
+
+            // Preencher os dados na tela de sucesso
+            document.getElementById('sucesso-nome').innerText = nome;
+            document.getElementById('sucesso-especialidade').innerText = especialidade;
+            document.getElementById('sucesso-data').innerText = dataFormatada;
+            document.getElementById('sucesso-horario').innerText = horario;
+
+            // Ir para a tela de sucesso
+            navigateTo('page-sucesso');
+        });
+
+        // Limpar formulário ao voltar para o início após sucesso
+        function voltarParaInicio() {
+            document.getElementById('form-agendamento').reset();
+            navigateTo('page-home');
+        }
+    </script>
+</body>
+</html>
